@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Excluir Bem{% endblock %}
+{% block page_title %}Excluir Bem{% endblock %}
+
+{% block content %}
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <p class="mb-3">
+        Tem certeza que deseja excluir o bem: 
+        <strong>{{ object.nome }}</strong>?
+      </p>
+
+      <form method="post">
+        {% csrf_token %}
+        <button class="btn btn-danger" type="submit">
+          <i class="fas fa-trash"></i> Confirmar Exclusão
+        </button>
+        <a class="btn btn-secondary" href="{% url 'bens:list' %}">
+          Cancelar
+        </a>
+      </form>
+    </div>
+  </div>
+{% endblock %}

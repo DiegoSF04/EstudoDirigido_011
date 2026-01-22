@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Excluir categoria{% endblock %}
+{% block page_title %}Excluir categoria{% endblock %}
+
+{% block content %}
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <p class="mb-3">
+        Tem certeza que deseja excluir:
+        <strong>{{ object }}</strong>?
+      </p>
+
+      <form method="post">
+        {% csrf_token %}
+        <button class="btn btn-danger" type="submit">
+          <i class="fas fa-trash"></i> Excluir
+        </button>
+        <a class="btn btn-secondary" href="{% url 'categorias:list' %}">
+          Cancelar
+        </a>
+      </form>
+    </div>
+  </div>
+{% endblock %}

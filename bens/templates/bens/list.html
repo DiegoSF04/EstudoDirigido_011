@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Bens{% endblock %}
+{% block page_title %}Bens{% endblock %}
+
+{% block page_actions %}
+  <a class="btn btn-primary btn-sm" href="{% url 'bens:create' %}">
+    <i class="fas fa-plus fa-sm"></i> Novo Bem
+  </a>
+{% endblock %}
+
+{% block content %}
+  <div class="card shadow mb-4">
+    <div class="card-header py-3">
+      <h6 class="m-0 font-weight-bold text-primary">Lista de Bens</h6>
+    </div>
+
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover" width="100%" cellspacing="0">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nome do Bem</th>
+              <th>Categoria</th>
+              <th style="width: 180px;">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for b in bens %}
+              <tr>
+                <td>{{ b.id }}</td>
+                <td>{{ b.nome }}</td>
+                <td>{{ b.categoria.nome|default:"—" }}</td>
+                <td>
+                  <a class="btn btn-sm btn-outline-secondary" href="{% url 'bens:update' b.pk %}">
+                    <i class="fas fa-edit"></i> Editar
+                  </a>
+                  <a class="btn btn-sm btn-outline-danger" href="{% url 'bens:delete' b.pk %}">
+                    <i class="fas fa-trash"></i> Excluir
+                  </a>
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="4" class="text-center text-muted py-4">Nenhum bem cadastrado.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      {% if is_paginated %}
+        <nav aria-label="Paginação">
+          <ul class="pagination">
+            {% if page_obj.has_previous %}
+              <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+              </li>
+            {% else %}
+              <li class="page-item disabled"><span class="page-link">Anterior</span></li>
+            {% endif %}
+
+            <li class="page-item disabled">
+              <span class="page-link">
+                Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+              </span>
+            </li>
+
+            {% if page_obj.has_next %}
+              <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}">Próxima</a>
+              </li>
+            {% else %}
+              <li class="page-item disabled"><span class="page-link">Próxima</span></li>
+            {% endif %}
+          </ul>
+        </nav>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

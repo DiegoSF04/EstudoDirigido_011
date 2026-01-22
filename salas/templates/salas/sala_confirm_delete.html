@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Excluir Sala{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card shadow mb-4 border-left-danger">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-danger">Confirmar Exclusão</h6>
+            </div>
+            <div class="card-body">
+                <p>Tem certeza que deseja excluir a sala <strong>"{{ object.nome }}"</strong>?</p>
+                <p class="text-muted small">Aviso: Isso pode afetar os bens vinculados a esta sala.</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <hr>
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'salas:list' %}" class="btn btn-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-danger">Confirmar Exclusão</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

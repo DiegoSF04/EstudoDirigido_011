@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Unidades{% endblock %}
+
+{% block page_title %}Unidades{% endblock %}
+
+{% block page_actions %}
+  <a class="btn btn-primary btn-sm" href="{% url 'unidades:create' %}">
+    <i class="fas fa-plus fa-sm"></i> Nova Unidade
+  </a>
+{% endblock %}
+
+{% block content %}
+  <div class="card shadow mb-4">
+    <div class="card-header py-3">
+      <h6 class="m-0 font-weight-bold text-primary">Lista de Unidades</h6>
+    </div>
+
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover" width="100%" cellspacing="0">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nome da Unidade</th>
+              <th style="width: 180px;">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for u in unidades %}
+              <tr>
+                <td>{{ u.id }}</td>
+
+                <!-- AJUSTE PRINCIPAL: nome vira link para o detalhe -->
+                <td>
+                  <a href="{% url 'unidades:detail' u.pk %}" class="font-weight-bold text-primary">
+                    {{ u.nome }}
+                  </a>
+                </td>
+
+                <td>
+                  <a class="btn btn-sm btn-outline-secondary" href="{% url 'unidades:update' u.pk %}">
+                    <i class="fas fa-edit"></i> Editar
+                  </a>
+                  <a class="btn btn-sm btn-outline-danger" href="{% url 'unidades:delete' u.pk %}">
+                    <i class="fas fa-trash"></i> Excluir
+                  </a>
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="3" class="text-center text-muted py-4">
+                  Nenhuma unidade cadastrada.
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endblock %}

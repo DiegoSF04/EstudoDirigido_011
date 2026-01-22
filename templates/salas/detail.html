@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Sala: {{ sala.nome }}{% endblock %}
+{% block page_title %}Sala: {{ sala.nome }}{% endblock %}
+
+{% block page_actions %}
+  <a class="btn btn-sm btn-outline-secondary" href="{% url 'unidades:detail' sala.unidade.pk %}">
+    <i class="fas fa-arrow-left"></i> Voltar
+  </a>
+{% endblock %}
+
+{% block content %}
+
+  <!-- Breadcrumb -->
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb bg-white border mb-4">
+      <li class="breadcrumb-item">
+        <a href="{% url 'unidades:list' %}">Unidades</a>
+      </li>
+      <li class="breadcrumb-item">
+        <a href="{% url 'unidades:detail' sala.unidade.pk %}">
+          {{ sala.unidade.nome }}
+        </a>
+      </li>
+      <li class="breadcrumb-item active" aria-current="page">
+        {{ sala.nome }}
+      </li>
+    </ol>
+  </nav>
+
+  <!-- Dados da Sala -->
+  <div class="card shadow mb-4">
+    <div class="card-header py-3">
+      <h6 class="m-0 font-weight-bold text-primary">Dados da Sala</h6>
+    </div>
+    <div class="card-body">
+      <p><strong>Sala:</strong> {{ sala.nome }}</p>
+      <p><strong>Unidade:</strong> {{ sala.unidade.nome }}</p>
+    </div>
+  </div>
+
+  <!-- Bens -->
+  <div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+      <h6 class="m-0 font-weight-bold text-primary">Bens nesta Sala</h6>
+      <span class="badge badge-info badge-pill">{{ bens|length }}</span>
+    </div>
+
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover" width="100%">
+          <thead>
+            <tr>
+              <th style="width: 120px;">ID</th>
+              <th>Nome</th>
+              <th style="width: 200px;">Tombo</th>
+              <th>Categoria</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for b in bens %}
+              <tr>
+                <td>{{ b.id }}</td>
+                <td>{{ b.nome }}</td>
+                <td>{{ b.tombo }}</td>
+                <td>{{ b.categoria.nome|default:"—" }}</td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="4" class="text-center text-muted py-4">
+                  Nenhum bem cadastrado nesta sala.
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}

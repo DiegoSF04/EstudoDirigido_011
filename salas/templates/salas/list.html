@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Salas{% endblock %}
+{% block page_title %}Salas{% endblock %}
+
+{% block page_actions %}
+  <a class="btn btn-primary btn-sm" href="{% url 'salas:create' %}">
+    <i class="fas fa-plus fa-sm"></i> Nova Sala
+  </a>
+  
+  <a class="btn btn-sm btn-outline-secondary" href="{% url 'unidades:list' %}">
+    <i class="fas fa-fw fa-building"></i> Ver Unidades
+  </a>
+{% endblock %}
+
+{% block content %}
+
+  <!-- Breadcrumb -->
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb bg-white border mb-4">
+      <li class="breadcrumb-item">
+        <a href="{% url 'unidades:list' %}">Unidades</a>
+      </li>
+      <li class="breadcrumb-item active" aria-current="page">
+        Salas
+      </li>
+    </ol>
+  </nav>
+
+  <div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex align-items-center justify-content-between">
+      <h6 class="m-0 font-weight-bold text-primary">Lista de Salas</h6>
+      <span class="badge badge-info badge-pill">{{ salas|length }}</span>
+    </div>
+
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover" width="100%" cellspacing="0">
+          <thead>
+            <tr>
+              <th style="width: 120px;">ID</th>
+              <th>Nome da Sala</th>
+              <th>Unidade</th>
+              <th style="width: 160px;">Ação</th>
+            </tr>
+          </thead>
+
+          <tbody>
+  {% for s in salas %}
+    <tr>
+      <td>{{ s.id }}</td>
+      <td>{{ s.nome }}</td>
+      <td>{{ s.unidade.nome }}</td>
+      <td>
+        <div class="btn-group" role="group">
+          <a class="btn btn-sm btn-primary" href="{% url 'salas:detail' s.pk %}" title="Ver Bens">
+            <i class="fas fa-boxes"></i>
+          </a>
+          
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'salas:update' s.pk %}" title="Editar Sala">
+            <i class="fas fa-edit"></i>
+          </a>
+          
+          <a class="btn btn-sm btn-outline-danger" href="{% url 'salas:delete' s.pk %}" title="Excluir Sala">
+            <i class="fas fa-trash"></i>
+          </a>
+        </div>
+      </td>
+    </tr>
+  {% empty %}
+    <tr>
+      <td colspan="4" class="text-center text-muted py-4">Nenhuma sala cadastrada.</td>
+    </tr>
+  {% endfor %}
+</tbody>
+        </table>
+      </div>
+
+      {% if is_paginated %}
+        <nav class="mt-3" aria-label="Paginação">
+          <ul class="pagination justify-content-center mb-0">
+            {% if page_obj.has_previous %}
+              <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+              </li>
+            {% else %}
+              <li class="page-item disabled"><span class="page-link">Anterior</span></li>
+            {% endif %}
+
+            <li class="page-item disabled">
+              <span class="page-link">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+            </li>
+
+            {% if page_obj.has_next %}
+              <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}">Próxima</a>
+              </li>
+            {% else %}
+              <li class="page-item disabled"><span class="page-link">Próxima</span></li>
+            {% endif %}
+          </ul>
+        </nav>
+      {% endif %}
+    </div>
+  </div>
+
+{% endblock %}
